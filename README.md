@@ -1,5 +1,129 @@
 # Hamsafar (ҳамсафар)
 
+> **ҳамсафар** — Tajik for "fellow traveler"
+
+A mobile web prototype that brings Tajikistan's offline shared-taxi stands online.
+
+## Background & Problem
+
+To get from Dushanbe (Душанбе) to destinations like Khorog (Хоруғ), you have to take a shared taxi, and booking one can only be done in person.
+
+- You have to go to the taxi stand (автостансия) yourself **the day before** departure
+- You have to find a driver, claim a seat, and haggle over the price
+- Foreign tourists face a language barrier (Tajik/Russian), so information is harder to get and the risk of being overcharged is higher
+- Departure times are flexible by local custom, and cars leave only once every seat is filled, so you often can't be sure when the car will actually set off
+
+**Hamsafar's goal is to save you that day-before trip to the stand.** It also aims to make departures dependable, so travelers catching a flight or on a tight schedule aren't left with a ride that falls through or leaves late.
+
+## Three Core Features
+
+### 1. Booking information
+- Departure stand: name + Google Maps link (e.g., Автостансияи Бадахшон)
+- Driver: name, rating, number of trips, **phone number (tap to call)**
+- Vehicle: model, year, license plate, air conditioning, luggage capacity
+- Price: **set by seat position** (front 400 / middle 350 / back 300 somoni). Prices vary by car and driver, and they're fixed: the same price locals pay
+
+### 2. Booking status
+- Passengers: see how full each car is ("3 of 6 filled") and check open and taken seats on the seat map
+- Drivers: live seat-fill status for each trip in the trip list (3/6 пур), alerts for new booking requests, and a total earnings summary once the car is full
+
+### 3. Chat
+- 1:1 chat between passenger and driver
+- **Automatic translation** shown on every message (English ↔ Tajik), so language is no longer a barrier
+- Call the driver directly from the chat screen
+
+## Screens
+
+### Passenger flow (English UI)
+
+| Screen | Name | Description |
+|------|------|------|
+| P1 | Search | Search by origin/destination/date/passengers, fixed-price notice, popular routes |
+| P2 | Results | List of cars: driver, vehicle, price, and seat-fill status |
+| P3 | Choose your seat | Pick a seat on the seat map (priced by position), stand location map, call the driver |
+| P4 | Ticket | Confirmed booking ticket: where, with whom, how much (pay cash on-site) |
+| P5 | Chat | Chat with the driver (auto-translated) |
+
+### Driver flow (Tajik UI + English captions)
+
+| Screen | Name | Description |
+|------|------|------|
+| D0 | Ронанда (Driver) Home | Choose between creating a ride and checking booking status |
+| D1 | Масири нав (New route) | **Create a ride**: route, date (chips + calendar), number of seats, vehicle details (A/C, year, luggage), per-seat pricing |
+| D2 | Сафарҳои ман (My trips) | **Booking status list**: active and completed trips, seat-fill status, new-request badges |
+| D3 | Дархостҳо (Requests) | **Review booking requests**: seat map + accept or decline passenger requests |
+| D4 | Chat | Chat with passengers (auto-translated) |
+| D5 | Мошин пур шуд (Car is full) | Car full: earnings summary, passenger list, start the trip |
+
+## Language Policy
+
+- Place names are always written as **Tajik (English)**: Душанбе (Dushanbe), Хоруғ (Khorog)
+- The passenger UI is in English; the driver UI is in Tajik with English captions
+- Chat assumes automatic translation (mock data in this prototype)
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # Dev server (http://localhost:5173)
+npm run build    # Production build
+npm run lint     # ESLint
+```
+
+The layout is mobile-first (max width 430px), so it's best viewed in your browser's DevTools mobile view or on a real phone.
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite
+- Plain CSS (design tokens as CSS variables, no UI libraries)
+
+## Project Structure
+
+```
+src/
+├── App.tsx                     # App shell: role select → passenger or driver flow
+├── App.css                     # All styles (design tokens live in index.css)
+├── index.css                   # Reset + CSS variables (color palette)
+├── data.ts                     # Shared types & constants (city names, seat prices, mock data)
+│
+├── components/                 # Shared components
+│   ├── RoleSelect.tsx          # Landing: choose passenger or driver role
+│   ├── ChatScreen.tsx          # Chat screen (shared by both roles, auto-translated bubbles)
+│   ├── Calendar.tsx            # Monthly calendar date picker (Tajik labels)
+│   ├── Dots.tsx                # Seat-fill dot indicator
+│   ├── CheckBadge.tsx          # Confirmed/completed check icon
+│   ├── PhoneIcon.tsx           # Phone icon
+│   └── Mountains.tsx           # Decorative Pamir mountains background
+│
+├── passenger/                  # Passenger flow
+│   ├── PassengerFlow.tsx       # Screen navigation + state management
+│   ├── SearchScreen.tsx        # P1 Search
+│   ├── ResultsScreen.tsx       # P2 Car list
+│   ├── SeatSelectScreen.tsx    # P3 Seat selection
+│   └── TicketScreen.tsx        # P4 Ticket
+│
+└── driver/                     # Driver flow
+    ├── DriverFlow.tsx          # Screen navigation + state management (prices → earnings)
+    ├── DriverHome.tsx          # D0 Driver home
+    ├── AddRouteScreen.tsx      # D1 Create a ride
+    ├── RoutesListScreen.tsx    # D2 Booking status list
+    ├── RequestsScreen.tsx      # D3 Review booking requests
+    └── CarFullScreen.tsx       # D5 Car full
+```
+
+## Prototype Notes
+
+- All data is mocked (hard-coded); there is no backend or database (`src/data.ts`)
+- Payment is assumed to be **cash on-site**, not online, following local practice
+- Per-seat prices the driver sets in D1 update live in the D2 seat map, the D3 request cards, and the D5 earnings calculation
+- Call buttons are `tel:` links, so on a real mobile device they open the phone app
+- Design mockups: based on `hamsafar_passenger_flow.svg` and `hamsafar_driver_flow.svg`
+
+---
+
+# Hamsafar (ҳамсафар)
+
 > **ҳамсафар** — 타직어로 "여행의 동반자(fellow traveler)"
 
 타지키스탄의 오프라인 합승 택시(share taxi) 승강장을 온라인으로 옮긴 모바일 웹 서비스 프로토타입입니다.
@@ -11,9 +135,9 @@
 - 출발 **하루 전날** 택시 승강장(автостансия)에 직접 찾아가야 함
 - 기사님을 직접 컨택해서 자리를 잡고, 가격을 흥정해야 함
 - 외국인 관광객은 언어 장벽(타직어/러시아어) 때문에 정보 접근이 더 어렵고 바가지 위험이 있음
-- 차는 좌석이 다 차야 출발하므로, 언제 출발할지 알기 어려움
+- 현지 관습상 출발 시간이 유동적이고, 좌석이 다 차야 출발하므로 차가 실제로 언제 출발할지 확신하기 어려움
 
-**Hamsafar는 전날 승강장에 가는 수고를 없애는 것이 목표입니다.**
+**Hamsafar는 전날 승강장에 가는 수고를 없애는 것이 목표입니다.** 또한 출발 시간을 믿을 수 있게 만들어, 공항에 가야 하거나 일정이 급한 여행자가 약속 파기나 지연을 겪지 않도록 하는 것을 기대합니다.
 
 ## 핵심 기능 3가지
 
