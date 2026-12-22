@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // Deployed backend (Render). Override with VITE_PROXY_TARGET in .env.local,
 // e.g. VITE_PROXY_TARGET=http://127.0.0.1:8080 to use a local Spring server.
-const DEFAULT_BACKEND = 'https://hamsafar-back-jarw.onrender.com'
+const DEFAULT_BACKEND = 'https://hamsafar-back-ovdn.onrender.com'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
